@@ -12,9 +12,9 @@ public class TCPowerBeam : OrbitalStrike
 
     private const int FiresStartedPerTick = 5;
 
-    private static readonly IntRange flameDamageAmountRange = new IntRange(25, 50);
+    private static readonly IntRange flameDamageAmountRange = new(25, 50);
 
-    private static readonly IntRange corpseFlameDamageAmountRange = new IntRange(3, 5);
+    private static readonly IntRange corpseFlameDamageAmountRange = new(3, 5);
 
     private static readonly List<Thing> tmpThings = [];
 

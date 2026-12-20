@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>GatherSlotItem</defName>
+    <driverClass>TCGear.JobDriver_GatherSlotItem</driverClass>
+    <reportString>Loading a chip.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <StatCategoryDef>
+    <defName>SlotLoadable</defName>
+    <label>Weapon chip bonuses</label>
+    <displayOrder>1000</displayOrder>
+  </StatCategoryDef>
+</Defs>

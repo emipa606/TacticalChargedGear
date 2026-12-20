@@ -46,10 +46,7 @@ public class Verb_TCShootMulti : Verb_LaunchProjectile
                     return false;
                 }
 
-                if (EquipmentSource != null)
-                {
-                    EquipmentSource.GetComp<CompChangeableProjectile>().loadedCount = 0;
-                }
+                EquipmentSource?.GetComp<CompChangeableProjectile>().loadedCount = 0;
 
                 burstShotsLeft = 0;
 

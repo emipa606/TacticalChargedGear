@@ -11,5 +11,8 @@
   <!--  Content -->
   <TCGear.FBack>Repairing ({0}%) every {1} hour(s).</TCGear.FBack>
   <!--  CompSlottable -->
+  <TCGear.LoadChip>Load {0}</TCGear.LoadChip>
+  <TCGear.UnloadChip>Unload {0}</TCGear.UnloadChip>
+  <TCGear.UnloadChipFailed>Could not unload the chip.</TCGear.UnloadChipFailed>
   <CGearGLAmmoTypeSelect>Ammo</CGearGLAmmoTypeSelect>
 </LanguageData>

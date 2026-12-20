@@ -1,52 +1,111 @@
-# GitHub Copilot Instructions for Tactical Charged Gear (Continued)
+# GitHub Copilot Instructions for Tactical Charged Gear (Continued) RimWorld Mod
 
 ## Mod Overview and Purpose
 
-**Tactical Charged Gear (Continued)** is an advanced RimWorld mod aimed at enhancing late-game experiences with high-tech equipment. The mod provides a suite of computerised charged weaponry, armor, and turrets, conceptualized as Spacer to Ultra tech level gear. It is designed to enrich gameplay by introducing Tactical Charged Gear (TC Gear) that players can craft, augment, and utilize in strategic scenarios. The mod includes a unique crafting system centered around workbenches and various chips for enhancing weaponry and armor systems.
+**Tactical Charged Gear (Continued)** is a RimWorld mod that introduces advanced computerized charged weaponry, armor, and turrets known as Tactical Charged (TC) Gear. Designed for late-game use, these items represent Spacer to Ultra-tech level equipment, providing enhanced functionality and capabilities compared to vanilla RimWorld items.
 
 ## Key Features and Systems
 
-- **Advanced Weaponry and Armor**: Includes TC weapons such as pistols, SMGs, shotguns, rifles, and more advanced options like blasters and tactical particle cannons; Melee options include knives, swords, spears, and maces. TC armor offers less protection than standard but optimizes movement and operation under hostile conditions.
-  
-- **Chips System**: Introduces an enhancement system where chips can be slotted into weapons to improve characteristics such as aiming and damage. It includes general chips (e.g., Control, Aim, Boost, Power) and specialisation chips (e.g., Reflex, Hunter, Heatsink, Dodge).
+### Chips
+- **Control Chip**: Base ingredient for TC Gear to provide their capability.
+- **Aim Chip**: Enhances aiming for ranged weapons.
+- **Boost Chip**: Enhances operation speed for ranged weapons.
+- **Power Chip**: Overclocks melee weapons.
+- **Specialization Chips**: Includes Reflex, Hunter, Heatsink, and Dodge chips, each providing specific tactical benefits.
 
-- **Dedicated Crafting Infrastructure**: A tactical workbench and a chip construction table are integrated for creating and upgrading TC gear.
+### Workbenches and Construction
+- **Dedicated Workbench**: For crafting TC Gear items.
+- **Chip Production Table**: Supported by a new toolbox, providing components for TC Gear.
 
-- **Security Enhancements**: Features improved turrets and mortars, with enhanced operational mechanics and special ammunitions.
+### Armor and Weapons
+- **Power Armor**: Slightly less protective but with improved movement and melee weapon capabilities.
+- **Advanced Weaponry**: Ranged and melee weapons with enhanced stats and slottable chips.
+- **Mini Turrets and Mortars**: Enhanced versions of vanilla turrets and mortars with new shell types.
 
-- **Toolbox Integration**: Introduces a modifiable toolbox providing tactical enhancements to crafting stations.
+### Research and Compatibility
+- **Research Techs**: Added in a new tab after the Charged Shot tech.
+- **Compatibility**: Designed to be compatible with other mods, including Rimatomics, Ground Turret Mod, JetPack, Multiplayer, and VFE.
 
 ## Coding Patterns and Conventions
 
-The mod mostly adheres to typical C# coding conventions, with classes and methods properly encapsulated to manage behavior related to TC Gear, its crafting process, and game compatibility. Key classes like `PelShieldApparel`, `CompTCGRepair`, and `TCBombardment` encapsulate functionality while methods like `DoRepair`, `StartRandomFire`, and `CreateRandomExplosion` define specific behaviors.
+### C# Coding Standards
+- **HarmonyPatching.cs**: Utilizes Harmony for patching vanilla methods.
+- **ApparelUtility_CanWearTogether.cs**: Postfix patches to manage apparel compatibility.
+- **Gizmo_EnergyPelShieldStatus.cs**: Custom Gizmos for displaying energy shield status.
 
-## XML Integration
-
-The mod integrates XML for defining in-game elements and configurations. This allows for straightforward mod balancing and includes setting up research techs after Charged Shot. Developers can extend and adjust the XML configurations to introduce new features or tweak existing ones as per design goals.
+### XML Integration
+- **Defs_CGear_Categories.xml**: Defines new categories for TC Gear items.
+- **Defs_TCGrenadeMortar.xml**: Defines new turret and mortar definitions.
+- **Recipes_CGearTable.xml**: Recipes for crafting TC Gear items.
+- **Defs_TCGrenadeMortarAmmo.xml**: Defines new ammo types for mortars.
 
 ## Harmony Patching
 
-For mod compatibility and extension of game mechanics, Harmony patches are applied. These patches allow integration without needing to modify the base game code. The `HarmonyPatching` class encapsulates functionality to apply patches efficiently.
+Harmony is used extensively in this mod to patch vanilla RimWorld methods. Key patches include:
+- Modifying weapon and armor behavior.
+- Adjusting research and construction processes.
+- Enhancing UI elements and gizmos.
+
+### Example Patch
+csharp
+using HarmonyLib;
+using RimWorld;
+using Verse;
+
+namespace TacticalChargedGear
+{
+    [HarmonyPatch(typeof(ApparelUtility), nameof(ApparelUtility.CanWearTogether))]
+    public static class ApparelUtility_CanWearTogether
+    {
+        public static void Postfix(ref bool __result, Apparel first, Apparel second)
+        {
+            // Custom logic to allow certain TC Gear apparel to be worn together
+            if (first is PelShieldApparel && second is PelShieldApparel)
+            {
+                __result = true;
+            }
+        }
+    }
+}
+
 
 ## Suggestions for Copilot
 
-- When writing methods for new features or modifying existing ones, consider using best practices like:
-  - Proper naming conventions for clarity.
-  - Utilizing existing methods as templates for new feature implementations.
-  - Writing clean, concise, and well-documented code.
+1. **Mod Structure**: Ensure that Copilot suggests organizing the mod files and directories based on functionality (e.g., `Defs`, `Source`, `Textures`).
+2. **XML Defs**: When suggesting new XML definitions, make sure they align with existing categories and include necessary attributes (e.g., `defName`, `label`, `description`).
+3. **Harmony Patches**: Provide examples of Harmony patches for modifying vanilla behavior, ensuring they are correctly applied and do not disrupt existing functionality.
+4. **Chip System**: When suggesting new chips or enhancing existing ones, ensure they follow the mod's tier system and provide clear benefits.
+5. **Compatibility**: Suggest checks for compatibility with other mods, especially those that use similar systems (e.g., `JecsTools`).
 
-- For XML extensions, look at how existing XML files are structured and emulate those patterns to maintain consistency.
+## Additional Considerations
 
-- Utilize the toolbox and Harmony to introduce new gameplay mechanics without directly altering core game files.
+- **Testing**: Ensure that Copilot suggests thorough testing of new features, including balancing and performance optimization.
+- **Documentation**: Provide clear comments and documentation for patches and new features to maintain mod readability and ease of maintenance.
 
-- When working on balance, use the XML configurations for chip and weapon stats as a real-time tuning mechanism.
+By following these guidelines, developers can leverage GitHub Copilot effectively to enhance the Tactical Charged Gear (Continued) mod, ensuring it remains a balanced and enjoyable addition to the RimWorld experience.
 
-- Suggest integration with existing popular mods by studying how current compatibility is maintained (e.g., with MultiplayerSupport or JecsTools).
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
-- When developing new features, consider open-ended enhancement points to maintain modularity and future extensibility, following patterns seen in `TCGOptions_Initializer` or `Settings`.
 
-## Development Notes
+## Temporary files
 
-The mod is functional for existing save games and designed with broad compatibility in mind, although workbenches and related items need to be removed if uninstalling the mod to avoid errors from Jecstools elements. Future enhancements are planned, potentially introducing new factions or improving compatibility with other mods such as CE. 
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
 
-For enhancements or modifications, developers should review compatibility notes and existing integrations to maintain the mod's extensive interoperability with other popular modifications in the RimWorld community.
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
+

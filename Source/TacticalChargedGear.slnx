@@ -7,4 +7,54 @@
   </Configurations>
   <Project Path="PelShield/PelShield.csproj" />
   <Project Path="TCGear/TCGear.csproj" />
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Categories/">
+    <File Path="../1.7/Defs/Categories/Defs_CGear_Categories.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Buildings/">
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Buildings_Security_CGear.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Buildings_Security_EMP.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Buildings_TableCGear.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Defs_TCGrenadeMortar.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Defs_CGear_Sounds.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Misc/">
+    <File Path="../1.7/Defs/ThingDefs_Misc/Apparel_Headgear_CGear.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Misc/Apparel_Various_CGear.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Misc/Defs_TCOrbital.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Misc/Weapons_CGear_boom.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Misc/Weapons_CGear_TPC.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Misc/Weapons_CGear.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Items/">
+    <File Path="../1.7/Defs/ThingDefs_Items/Defs_TCGrenadeMortarAmmo.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Items/Items_CGear_Shell.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Items/Items_CGearCtrlChip.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ResearchProjectDefs/">
+    <File Path="../1.7/Defs/ResearchProjectDefs/ResearchProject_CGear.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/CGear_Language.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/WorkGiverDefs/">
+    <File Path="../1.7/Defs/WorkGiverDefs/WorkGivers_TableCGear.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/RecipeDefs/">
+    <File Path="../1.7/Defs/RecipeDefs/Recipes_CGearTable.xml" />
+    <File Path="../1.7/Defs/RecipeDefs/Recipes_Convert_MArmourCGear.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/CGearPatches.xml" />
+    <File Path="../1.7/Patches/Patch_CompCamo.xml" />
+    <File Path="../1.7/Patches/Patch_GG.xml" />
+    <File Path="../1.7/Patches/Patch_GroundTurret.xml" />
+    <File Path="../1.7/Patches/Patches_LTS_Ammo.xml" />
+    <File Path="../1.7/Patches/Patches_LWM_DS_TCG.xml" />
+    <File Path="../1.7/Patches/Patches_VFE_PRD.xml" />
+  </Folder>
 </Solution>

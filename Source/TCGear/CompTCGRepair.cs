@@ -19,7 +19,7 @@ public class CompTCGRepair : ThingComp
     }
 
 
-    private void DoRepair(Thing rep)
+    private static void DoRepair(Thing rep)
     {
         if (!rep.Spawned || !isActive(rep))
         {

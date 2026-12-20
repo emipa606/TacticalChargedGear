@@ -1,13 +1,13 @@
 # [Tactical Charged Gear (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2196429233)
 
-![Image](https://i.imgur.com/buuPQel.png)
+![Image](https://img.litet.net/logos/Info.png)
 
 Update of peladors mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=2026252186
 
-![Image](https://i.imgur.com/pufA0kM.png)
+![Image](https://img.litet.net/logos/Notice.png)
 	
-![Image](https://i.imgur.com/Z4GOv8H.png)
+![Image](https://img.litet.net/logos/OriginalDescription.png)
 
 # Overview
  V1.1
@@ -95,9 +95,6 @@ Added in V1.1: The mod has an option to vary the amount of research by a percent
 
 Existing save game compatible and designed with compatibility with other mods in mind. 
 
-Need to remove workbenches, turrets and all related items if you wish to remove the mod. You may also receive some error messages due to the Jecstools elements with the removal of items but these will not effect game-play and should subside with additional overwriting of saved game information.
-
-
 # Compatibility Notes
  *** subject to conversion ***
 
@@ -129,13 +126,13 @@ Graphics Revision - Oleg Marko
 (CC BY-NC-SA 4.0)
 
 
-![Image](https://i.imgur.com/PwoNOj4.png)
+![Image](https://img.litet.net/logos/ReportingIssues.png)
 
 
 
 -  See if the the error persists if you just have this mod and its requirements active.
 -  If not, try adding your other mods until it happens again.
--  Post your error-log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) or the standalone [Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404) and command Ctrl+F12
+-  Always post your log using the [Log Uploader](https://steamcommunity.com/sharedfiles/filedetails/?id=2873415404)
 -  For best support, please use the Discord-channel for error-reporting.
 -  Do not report errors by making a discussion-thread, I get no notification of that.
 -  If you have the solution for a problem, please post it to the GitHub repository.
@@ -143,4 +140,4 @@ Graphics Revision - Oleg Marko
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/TacticalChargedGear?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2196429233) | tags:  advanced,  gear.
+[![Image](https://img.shields.io/github/v/release/emipa606/TacticalChargedGear?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2196429233) | advanced, gear.

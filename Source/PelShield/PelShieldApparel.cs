@@ -133,7 +133,7 @@ public class PelShieldApparel : Apparel
         }
     }
 
-    private void DoAutoRepair(Apparel apparel, float regenEnergy)
+    private static void DoAutoRepair(Apparel apparel, float regenEnergy)
     {
         if (!(((PelShieldApparel)apparel).energy > regenEnergy))
         {
@@ -163,7 +163,7 @@ public class PelShieldApparel : Apparel
         ((PelShieldApparel)apparel).energy -= regenEnergy;
     }
 
-    private bool IsAutoRepair(Apparel apparel)
+    private static bool IsAutoRepair(Apparel apparel)
     {
         if (apparel == null || !apparel.def.useHitPoints)
         {
@@ -315,7 +315,7 @@ public class PelShieldApparel : Apparel
         Graphics.DrawMesh(MeshPool.plane10, matrix, BubbleMat, 0);
     }
 
-    public override bool AllowVerbCast(Verb v)
+    public override bool AllowVerbCast(Verb verb)
     {
         return true;
     }
